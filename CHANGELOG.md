@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `CLAUDE.md`: "Draft before you send". A message with figures, sums, dates, prices or facts the owner will act on is
+  drafted in the terminal first, sums are done with a command and facts come from a source, and only then sent; a
+  mistake found right after sending is fixed with `edit_message` plus one short line, never a second full message.
+  Our assistant sent about nine "correction" messages in six days, most a few seconds after the wrong one.
+
 ## 1.8.0 — 2026-12-01
 
 - `docs/permissions.md`: removing films or series now has its own `autoMode.allow` sentence in the example instead of
