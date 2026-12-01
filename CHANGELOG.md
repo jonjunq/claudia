@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.8.0 — 2026-12-01
 
 - `docs/permissions.md`: removing films or series now has its own `autoMode.allow` sentence in the example instead of
   a clause inside `environment` (on our assistant the `environment` wording did not stop the classifier from blocking

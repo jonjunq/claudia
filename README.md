@@ -219,6 +219,19 @@ Then write to your bot. Step by step, with every gotcha we hit: [docs/setup.md](
 
 The latest changes (full list in [CHANGELOG.md](CHANGELOG.md)).
 
+**1.8.0** (2026-12-01)
+
+- **Trips** ([recipe](docs/recipes/trips.md)): a `trips` skill and `templates/tools/google-travel.py` read Google
+  Flights and a hotel's total on Google Hotels without a browser, and build hotel links with your dates fixed, so
+  Google cannot quietly show a price for other nights. Prices per person and for everyone, re-checked before the
+  links; entry documents only from official sites; calendar events after booking.
+- **It no longer goes deaf while it waits**: any command that runs longer than 20 s moves to the background and
+  your assistant keeps answering you.
+- **Clearer permissions for removals** ([docs/permissions.md](docs/permissions.md)): deleting films or series and
+  Jellyfin Quick Connect codes go in `autoMode.allow`, the only place that worked for ours.
+- **An optional backup model** ([docs/troubleshooting.md](docs/troubleshooting.md)) for the turns the safeguards
+  flag, behind its own bot.
+
 **1.7.0** (2026-11-10)
 
 - **It installs itself** ([above](#install-it)): clone, open Claude Code, say *"install yourself"*. One message

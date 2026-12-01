@@ -223,6 +223,19 @@ Y escríbele a tu bot. Paso a paso, con todos los tropiezos que tuvimos: [docs/s
 
 Lo último (lista completa en [CHANGELOG.md](CHANGELOG.md), en inglés).
 
+**1.8.0** (01/12/2026)
+
+- **Viajes** ([receta](docs/recipes/trips.md)): una skill `trips` y `templates/tools/google-travel.py` leen Google
+  Vuelos y el total de un hotel en Google Hoteles sin navegador, y crean enlaces de hotel con tus fechas fijas, para
+  que Google no te enseñe a escondidas el precio de otras noches. Precios por persona y para todos, comprobados otra
+  vez antes de los enlaces; documentos de entrada solo de webs oficiales; eventos en el calendario tras reservar.
+- **Ya no se queda sorda mientras espera**: cualquier comando que tarde más de 20 s pasa a segundo plano y tu
+  asistente te sigue contestando.
+- **Permisos más claros para borrar** ([docs/permissions.md](docs/permissions.md)): borrar pelis o series y los
+  códigos Quick Connect de Jellyfin van en `autoMode.allow`, lo único que le funcionó a la nuestra.
+- **Un modelo de respaldo opcional** ([docs/troubleshooting.md](docs/troubleshooting.md)) para los turnos que frenan
+  los filtros de seguridad, detrás de su propio bot.
+
 **1.7.0** (2026-11-10)
 
 - **Se instala sola** ([arriba](#instálala)): clonas, abres Claude Code y le dices *«instálate»*. Un mensaje con lo
