@@ -44,6 +44,7 @@ def transcript_pieces(path):
     """(ts, who, text) from a conversation: owner, system, assistant, tool, result.
     Voice notes count as "owner": they are the output of bin/transcribe.sh."""
     voice = set()
+    searches = set()  # its own recall calls: neither the command nor its result
     for line in open(path, encoding="utf-8", errors="replace"):
         try:
             d = json.loads(line)
@@ -74,12 +75,15 @@ def transcript_pieces(path):
                     continue
                 command = str(inp.get("command", ""))
                 if re.search(r"\brecall\b", command):
+                    searches.add(b.get("id"))
                     continue  # its own searches would only add noise
                 if "transcribe.sh" in command:
                     voice.add(b.get("id"))
                 summary = inp.get("command") or inp.get("query") or inp.get("file_path") or json.dumps(inp, ensure_ascii=False)
                 yield ts, "tool", f"[{name}] {summary}"
             elif bt == "tool_result":
+                if b.get("tool_use_id") in searches:
+                    continue  # an old search's hits would come back as hits under --all
                 rc = b.get("content")
                 if isinstance(rc, list):
                     rc = "\n".join(x.get("text", "") for x in rc if isinstance(x, dict))

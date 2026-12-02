@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `recall`: the results of its own past searches are no longer indexed. Before, `recall search … --all` brought old
+  searches back as hits, so the same line showed up again and again (idea from hermes-agent's session search).
+  Existing indexes keep the old entries until rebuilt: delete `~/.cache/assistant-recall.db` and it rebuilds on the
+  next search.
 - `CLAUDE.md`: "Draft before you send". A message with figures, sums, dates, prices or facts the owner will act on is
   drafted in the terminal first, sums are done with a command and facts come from a source, and only then sent; a
   mistake found right after sending is fixed with `edit_message` plus one short line, never a second full message.

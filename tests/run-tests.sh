@@ -416,6 +416,7 @@ cat > "$PRJ/s1.jsonl" <<EOF2
 {"type":"user","timestamp":"$NOW","message":{"content":"<channel source=\"telegram\" chat_id=\"42\">Book the dentist for Thursday</channel>"}}
 {"type":"assistant","timestamp":"$NOW","message":{"content":[{"type":"tool_use","id":"t1","name":"mcp__plugin_telegram_telegram__reply","input":{"text":"Done, Thursday at 10"}}]}}
 {"type":"assistant","timestamp":"$NOW","message":{"content":[{"type":"tool_use","id":"t2","name":"Bash","input":{"command":"recall search dentist"}}]}}
+{"type":"user","timestamp":"$NOW","message":{"content":[{"type":"tool_result","tool_use_id":"t2","content":"owner · s1 0  Book the dentist for Thursday"}]}}
 EOF2
 echo "Talked about the plumber." > "$H/assistant/notes/diary/2026-10-01.md"
 export RECALL_DB="$T/recall.db"
@@ -423,6 +424,7 @@ check "recall finds the owner's message" bash -c "python3 -I templates/memory/re
 check "recall finds the assistant's reply" bash -c "python3 -I templates/memory/recall.py search thursday | grep -q 'assistant · s1'"
 check "recall searches the diary" bash -c "python3 -I templates/memory/recall.py search plumb | grep -q 'diary'"
 check "recall leaves its own searches out" bash -c "! python3 -I templates/memory/recall.py search dentist --all | grep -q 'recall search'"
+check "recall leaves its own searches' results out" bash -c "! python3 -I templates/memory/recall.py search dentist --all | grep -q 'result · s1'"
 check "recall show gives the context" bash -c "python3 -I templates/memory/recall.py show s1 0 | grep -q '>> \[0\]'"
 check "recall retries with any of the words when none has them all" bash -c "python3 -I templates/memory/recall.py search 'dentist volcano' | grep -q 'some of them' && python3 -I templates/memory/recall.py search 'dentist volcano' | grep -q 'owner · s1'"
 mkdir -p "$PRJ/s1/subagents"
